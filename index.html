@@ -7,8 +7,8 @@
   <title>Flash &amp; Slash</title>
   <meta name="claude:search" content="Flash &amp; Slash(플래시 앤 슬래시)는 화면에 선 하나를 그어 몬스터 떼를 베는 픽셀 아트 액션 게임입니다. 적을 한데 몰고, 화면에 선을 그어 단칼에 베며, 네 스테이지의 보스를 쓰러뜨려 달 조각을 되찾습니다. 휴대폰 가로 화면과 PC에서 즐길 수 있고, 대장간에서 검을 사고 강화하며 도감을 채웁니다.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1622'/%3E%3Cpath d='M4 26 28 6' stroke='%2340c8ff' stroke-width='6' stroke-linecap='round' opacity='.45'/%3E%3Cpath d='M4 26 28 6' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-BR3i8er0.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DyYSG_IK.css">
+  <script type="module" crossorigin src="./assets/index-BxGK5lu7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BAamrqE1.css">
 </head>
 <body>
   <canvas id="stage"></canvas>
@@ -72,10 +72,11 @@
       <h2>옵션</h2>
       <label for="volume">음량</label><input id="volume" type="range" min="0" max="100" step="5">
       <label for="calm">번쩍임과 흔들림 줄이기</label><input id="calm" type="checkbox">
+      <label for="orient">화면 방향</label><select id="orient"><option value="auto">자동 (기기를 든 대로)</option><option value="landscape">가로</option><option value="portrait">세로</option></select>
       <button>닫기</button>
     </form>
   </dialog>
-  <section id="rotate" class="veil"><h2>화면을 가로로 돌려주세요</h2></section>
+  <section id="rotate" class="veil" hidden><h2>화면을 가로로 돌려주세요</h2></section>
   <section id="unsupported" class="veil" hidden><h2>이 브라우저에서는 실행할 수 없어요</h2><p>WebGL2를 지원하는 최신 Chrome, Edge, Safari로 열어주세요.</p></section>
   <div id="debug" hidden></div>
 </body>
