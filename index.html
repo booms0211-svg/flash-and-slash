@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#05070c">
+  <title>Flash &amp; Slash</title>
+  <meta name="claude:search" content="Flash &amp; Slash(플래시 앤 슬래시)는 화면에 선 하나를 그어 몬스터 떼를 베는 픽셀 아트 액션 게임입니다. 적을 한데 몰고, 화면에 선을 그어 단칼에 베며, 네 스테이지의 보스를 쓰러뜨려 달 조각을 되찾습니다. 휴대폰 가로 화면과 PC에서 즐길 수 있고, 대장간에서 검을 사고 강화하며 도감을 채웁니다.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1622'/%3E%3Cpath d='M4 26 28 6' stroke='%2340c8ff' stroke-width='6' stroke-linecap='round' opacity='.45'/%3E%3Cpath d='M4 26 28 6' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-BR3i8er0.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DyYSG_IK.css">
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <div id="hud" hidden>
+    <div id="hp" aria-label="체력"><i></i><i></i><i></i></div>
+    <div id="moon" aria-label="무월"></div>
+    <div id="blade" aria-label="지금 쥔 검"><b></b><span></span></div>
+    <div id="xp"><i></i></div>
+    <div id="boss" hidden><span></span><div><i></i></div></div>
+    <div id="score"><b>0</b><span>0:00</span></div>
+    <div id="count"></div>
+    <div id="hint"></div>
+    <div id="stick"><i></i></div>
+  </div>
+  <div id="slam" aria-live="polite"><span class="title"></span><span class="num"></span><span class="seal">극</span></div>
+  <section id="start" class="veil">
+    <div class="lead">
+      <h1><svg class="logo" viewBox="-1 -2 73 11" role="img" aria-label="FLASH &amp; SLASH" shape-rendering="crispEdges"><path class="sh" transform="translate(.5 .5)" d="M0 0h5v1h-5zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h4v1h-4zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM6 0h1v1h-1zM6 1h1v1h-1zM6 2h1v1h-1zM6 3h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM6 6h5v1h-5zM13 0h3v1h-3zM12 1h1v1h-1zM16 1h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM12 3h5v1h-5zM12 4h1v1h-1zM16 4h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM16 6h1v1h-1zM19 0h4v1h-4zM18 1h1v1h-1zM18 2h1v1h-1zM19 3h3v1h-3zM22 4h1v1h-1zM22 5h1v1h-1zM18 6h4v1h-4zM24 0h1v1h-1zM28 0h1v1h-1zM24 1h1v1h-1zM28 1h1v1h-1zM24 2h1v1h-1zM28 2h1v1h-1zM24 3h5v1h-5zM24 4h1v1h-1zM28 4h1v1h-1zM24 5h1v1h-1zM28 5h1v1h-1zM24 6h1v1h-1zM28 6h1v1h-1zM34 0h2v1h-2zM33 1h1v1h-1zM36 1h1v1h-1zM33 2h1v1h-1zM36 2h1v1h-1zM34 3h2v1h-2zM33 4h1v1h-1zM36 4h2v1h-2zM33 5h1v1h-1zM36 5h1v1h-1zM34 6h2v1h-2zM37 6h1v1h-1zM43 0h4v1h-4zM42 1h1v1h-1zM42 2h1v1h-1zM43 3h3v1h-3zM46 4h1v1h-1zM46 5h1v1h-1zM42 6h4v1h-4zM48 0h1v1h-1zM48 1h1v1h-1zM48 2h1v1h-1zM48 3h1v1h-1zM48 4h1v1h-1zM48 5h1v1h-1zM48 6h5v1h-5zM55 0h3v1h-3zM54 1h1v1h-1zM58 1h1v1h-1zM54 2h1v1h-1zM58 2h1v1h-1zM54 3h5v1h-5zM54 4h1v1h-1zM58 4h1v1h-1zM54 5h1v1h-1zM58 5h1v1h-1zM54 6h1v1h-1zM58 6h1v1h-1zM61 0h4v1h-4zM60 1h1v1h-1zM60 2h1v1h-1zM61 3h3v1h-3zM64 4h1v1h-1zM64 5h1v1h-1zM60 6h4v1h-4zM66 0h1v1h-1zM70 0h1v1h-1zM66 1h1v1h-1zM70 1h1v1h-1zM66 2h1v1h-1zM70 2h1v1h-1zM66 3h5v1h-5zM66 4h1v1h-1zM70 4h1v1h-1zM66 5h1v1h-1zM70 5h1v1h-1zM66 6h1v1h-1zM70 6h1v1h-1z"/><path class="lt" d="M0 0h5v1h-5zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h4v1h-4zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM6 0h1v1h-1zM6 1h1v1h-1zM6 2h1v1h-1zM6 3h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM6 6h5v1h-5zM13 0h3v1h-3zM12 1h1v1h-1zM16 1h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM12 3h5v1h-5zM12 4h1v1h-1zM16 4h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM16 6h1v1h-1zM19 0h4v1h-4zM18 1h1v1h-1zM18 2h1v1h-1zM19 3h3v1h-3zM22 4h1v1h-1zM22 5h1v1h-1zM18 6h4v1h-4zM24 0h1v1h-1zM28 0h1v1h-1zM24 1h1v1h-1zM28 1h1v1h-1zM24 2h1v1h-1zM28 2h1v1h-1zM24 3h5v1h-5zM24 4h1v1h-1zM28 4h1v1h-1zM24 5h1v1h-1zM28 5h1v1h-1zM24 6h1v1h-1zM28 6h1v1h-1zM34 0h2v1h-2zM33 1h1v1h-1zM36 1h1v1h-1zM33 2h1v1h-1zM36 2h1v1h-1zM34 3h2v1h-2zM33 4h1v1h-1zM36 4h2v1h-2zM33 5h1v1h-1zM36 5h1v1h-1zM34 6h2v1h-2zM37 6h1v1h-1zM43 0h4v1h-4zM42 1h1v1h-1zM42 2h1v1h-1zM43 3h3v1h-3zM46 4h1v1h-1zM46 5h1v1h-1zM42 6h4v1h-4zM48 0h1v1h-1zM48 1h1v1h-1zM48 2h1v1h-1zM48 3h1v1h-1zM48 4h1v1h-1zM48 5h1v1h-1zM48 6h5v1h-5zM55 0h3v1h-3zM54 1h1v1h-1zM58 1h1v1h-1zM54 2h1v1h-1zM58 2h1v1h-1zM54 3h5v1h-5zM54 4h1v1h-1zM58 4h1v1h-1zM54 5h1v1h-1zM58 5h1v1h-1zM54 6h1v1h-1zM58 6h1v1h-1zM61 0h4v1h-4zM60 1h1v1h-1zM60 2h1v1h-1zM61 3h3v1h-3zM64 4h1v1h-1zM64 5h1v1h-1zM60 6h4v1h-4zM66 0h1v1h-1zM70 0h1v1h-1zM66 1h1v1h-1zM70 1h1v1h-1zM66 2h1v1h-1zM70 2h1v1h-1zM66 3h5v1h-5zM66 4h1v1h-1zM70 4h1v1h-1zM66 5h1v1h-1zM70 5h1v1h-1zM66 6h1v1h-1zM70 6h1v1h-1z"/><path class="cut" d="M-1 3.3h73v.45h-73z" transform="rotate(-3.5 35.5 3.5)"/></svg></h1>
+      <p class="tag">몰아라. 그어라. 단칼에 베어라.</p>
+      <div id="stages" role="group" aria-label="스테이지"></div>
+      <p id="stage-note"></p>
+      <button type="button" data-start>시작</button>
+    </div>
+    <div class="side">
+      <div id="armed" aria-label="쥔 검"></div>
+      <p id="purse"></p>
+      <div class="row"><button type="button" data-forge>대장간</button><button type="button" data-codex>도감</button></div>
+      <p id="record" hidden></p>
+      <dl class="keys mouse"><dt>이동</dt><dd>WASD 또는 방향키</dd><dt>일섬</dt><dd>마우스를 누른 채 긋고 떼기</dd></dl>
+      <dl class="keys touch"><dt>이동</dt><dd>왼쪽 화면을 끌기</dd><dt>일섬</dt><dd>오른쪽 화면을 누른 채 긋고 떼기</dd></dl>
+      <button type="button" class="plain" data-options>옵션</button>
+    </div>
+  </section>
+  <section id="over" class="veil" hidden>
+    <h2></h2>
+    <div class="big"><small>최고의 한 획</small><div><b></b><span></span></div></div>
+    <p id="tale" hidden></p>
+    <p id="summary"></p>
+    <p id="news" hidden></p>
+    <div class="row"><button type="button" data-start>다시</button><button type="button" class="plain" data-home>처음으로</button></div>
+  </section>
+  <section id="choose" class="veil" hidden><h2>스킬을 고르세요</h2><p id="forged" hidden></p><div id="cards"></div></section>
+  <section id="paused" class="veil" hidden><h2>멈춤</h2><button type="button" data-resume>계속</button><div class="row"><button type="button" class="plain" data-options>옵션</button><button type="button" class="plain" data-home>처음으로</button></div></section>
+  <dialog id="forge">
+    <form method="dialog">
+      <header><h2>대장간</h2><p id="forge-gold"></p><button data-close>닫기</button></header>
+      <div id="forge-tabs" role="group" aria-label="검의 계열"></div>
+      <p id="forge-trait"></p>
+      <ul id="forge-list"></ul>
+    </form>
+  </dialog>
+  <dialog id="codex">
+    <form method="dialog">
+      <header><h2>도감</h2><p id="codex-count"></p><button data-close>닫기</button></header>
+      <div id="codex-tabs" role="group" aria-label="도감의 갈래"></div>
+      <ul id="codex-list"></ul>
+    </form>
+  </dialog>
+  <dialog id="options">
+    <form method="dialog">
+      <h2>옵션</h2>
+      <label for="volume">음량</label><input id="volume" type="range" min="0" max="100" step="5">
+      <label for="calm">번쩍임과 흔들림 줄이기</label><input id="calm" type="checkbox">
+      <button>닫기</button>
+    </form>
+  </dialog>
+  <section id="rotate" class="veil"><h2>화면을 가로로 돌려주세요</h2></section>
+  <section id="unsupported" class="veil" hidden><h2>이 브라우저에서는 실행할 수 없어요</h2><p>WebGL2를 지원하는 최신 Chrome, Edge, Safari로 열어주세요.</p></section>
+  <div id="debug" hidden></div>
+</body>
+</html>
